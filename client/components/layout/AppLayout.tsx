@@ -144,6 +144,7 @@ function Header() {
         <Separator orientation="vertical" className="mx-2 h-5" />
         <div className="relative ml-auto flex w-full max-w-xl items-center gap-2">
           <Input placeholder="Search modules, orders, vendors..." className="h-9" />
+          <ThemeToggle />
           <Button variant="ghost" size="icon" aria-label="Notifications">
             <Bell className="size-5" />
           </Button>
