@@ -15,14 +15,15 @@ import { Download } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Index() {
-  const { data: metrics, isLoading } = useQuery([
-    "dashboard-metrics",
-  ],
-  async () => {
-    const res = await fetch("/api/dashboard-metrics");
-    if (!res.ok) throw new Error("Failed to load metrics");
-    return res.json();
-  }, { refetchInterval: 30000 });
+  const { data: metrics, isLoading } = useQuery({
+    queryKey: ["dashboard-metrics"],
+    queryFn: async () => {
+      const res = await fetch("/api/dashboard-metrics");
+      if (!res.ok) throw new Error("Failed to load metrics");
+      return res.json();
+    },
+    refetchInterval: 30000,
+  });
 
   const monthlyData = useMemo(
     () => [
