@@ -11,6 +11,7 @@ import { getPreferences, updatePreferences, getRoles, updateRoles } from "./rout
 import { getProfile, changePassword } from "./routes/profile";
 import { handleUpload, uploadMiddleware } from "./routes/upload";
 import { listUploads, getUploadContent, replaceUpload } from "./routes/uploads";
+import { getDashboardMetrics } from "./routes/dashboard";
 
 export function createServer() {
   const app = express();
