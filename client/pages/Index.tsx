@@ -14,6 +14,15 @@ import { Bar, BarChart, Line, LineChart, XAxis, YAxis, CartesianGrid } from "rec
 import { Download } from "lucide-react";
 
 export default function Index() {
+  const { data: metrics, isLoading } = useQuery([
+    "dashboard-metrics",
+  ],
+  async () => {
+    const res = await fetch("/api/dashboard-metrics");
+    if (!res.ok) throw new Error("Failed to load metrics");
+    return res.json();
+  }, { refetchInterval: 30000 });
+
   const monthlyData = useMemo(
     () => [
       { month: "Jan", sales: 12000 },
@@ -42,6 +51,9 @@ export default function Index() {
     [],
   );
 
+  const fmtCurrency = (v = 0) =>
+    v.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
@@ -56,10 +68,10 @@ export default function Index() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Sales" value="$342,000" trend="▲ 8.2%" />
-        <StatCard title="Orders" value="1,284" trend="▲ 3.1%" />
-        <StatCard title="Inventory Items" value="5,942" trend="—" />
-        <StatCard title="Vendors" value="126" trend="▲ 1.4%" />
+        <StatCard title="Total Sales" value={isLoading ? "Loading..." : fmtCurrency(metrics?.totalSales ?? 0)} trend="" />
+        <StatCard title="Orders" value={isLoading ? "Loading..." : String(metrics?.orders ?? 0)} trend="" />
+        <StatCard title="Inventory Items" value={isLoading ? "Loading..." : String(metrics?.inventoryItems ?? 0)} trend="" />
+        <StatCard title="Vendors" value={isLoading ? "Loading..." : String(metrics?.vendors ?? 0)} trend="" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
