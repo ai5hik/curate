@@ -5,12 +5,10 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
-import { useTheme } from "next-themes";
 
 interface Role { name: string; permissions: string[] }
 
 export default function Settings() {
-  const { theme: currentTheme, setTheme: setAppTheme } = useTheme();
   const [theme, setTheme] = useState("light");
   const [notifications, setNotifications] = useState(true);
   const [roles, setRoles] = useState<Role[]>([]);
