@@ -16,9 +16,9 @@ export default function Settings() {
   const [newPerms, setNewPerms] = useState("");
 
   useEffect(() => {
-    fetch('/api/settings/preferences').then(r=>r.json()).then(p=>{ setTheme(p.theme); setNotifications(!!p.notifications); setAppTheme(p.theme); });
+    fetch('/api/settings/preferences').then(r=>r.json()).then(p=>{ setTheme(p.theme); setNotifications(!!p.notifications); });
     fetch('/api/settings/roles').then(r=>r.json()).then(setRoles);
-  }, [setAppTheme]);
+  }, []);
 
   const savePrefs = async () => {
     await fetch('/api/settings/preferences', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme, notifications }) });
