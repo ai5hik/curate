@@ -40,13 +40,7 @@ export default function Settings() {
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-2">
             <Label>Theme</Label>
-            <Select value={theme} onValueChange={(v)=>{ setTheme(v); setAppTheme(v); }}>
-              <SelectTrigger className="w-[160px]"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="light">Light</SelectItem>
-                <SelectItem value="dark">Dark</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="h-10 flex items-center rounded-md border border-input bg-background px-3 text-sm">Light (fixed)</div>
           </div>
           <div className="grid gap-2">
             <Label>Notifications</Label>
