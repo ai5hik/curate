@@ -62,7 +62,6 @@ export function createServer() {
   app.put('/api/uploads/:name', uploadMiddleware, replaceUpload);
 
   // Dashboard metrics (derived from last two uploads)
-  const { getDashboardMetrics } = await import("./routes/dashboard");
   app.get('/api/dashboard-metrics', getDashboardMetrics);
 
   return app;
