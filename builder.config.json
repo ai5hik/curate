@@ -1,0 +1,6 @@
+{
+  "command": "npm dev",
+  "serverUrl": "http://localhost:5174",
+  "authenticateProxy": false,
+  "commitMode": "commits"
+}

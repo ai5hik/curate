@@ -1,0 +1,562 @@
+{
+  "inventory": [
+    {
+      "id": "sku-1000",
+      "name": "Item 1",
+      "sku": "SKU-1000",
+      "category": "Hardware",
+      "stock": 238,
+      "status": "inactive",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1001",
+      "name": "Item 2",
+      "sku": "SKU-1001",
+      "category": "Software",
+      "stock": 319,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1002",
+      "name": "Item 3",
+      "sku": "SKU-1002",
+      "category": "Accessories",
+      "stock": 56,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1003",
+      "name": "Item 4",
+      "sku": "SKU-1003",
+      "category": "Hardware",
+      "stock": 79,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1004",
+      "name": "Item 5",
+      "sku": "SKU-1004",
+      "category": "Software",
+      "stock": 194,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1005",
+      "name": "Item 6",
+      "sku": "SKU-1005",
+      "category": "Accessories",
+      "stock": 127,
+      "status": "inactive",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1006",
+      "name": "Item 7",
+      "sku": "SKU-1006",
+      "category": "Hardware",
+      "stock": 315,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1007",
+      "name": "Item 8",
+      "sku": "SKU-1007",
+      "category": "Software",
+      "stock": 157,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1008",
+      "name": "Item 9",
+      "sku": "SKU-1008",
+      "category": "Accessories",
+      "stock": 353,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1009",
+      "name": "Item 10",
+      "sku": "SKU-1009",
+      "category": "Hardware",
+      "stock": 390,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1010",
+      "name": "Item 11",
+      "sku": "SKU-1010",
+      "category": "Software",
+      "stock": 124,
+      "status": "inactive",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1011",
+      "name": "Item 12",
+      "sku": "SKU-1011",
+      "category": "Accessories",
+      "stock": 138,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1012",
+      "name": "Item 13",
+      "sku": "SKU-1012",
+      "category": "Hardware",
+      "stock": 45,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1013",
+      "name": "Item 14",
+      "sku": "SKU-1013",
+      "category": "Software",
+      "stock": 101,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1014",
+      "name": "Item 15",
+      "sku": "SKU-1014",
+      "category": "Accessories",
+      "stock": 100,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1015",
+      "name": "Item 16",
+      "sku": "SKU-1015",
+      "category": "Hardware",
+      "stock": 468,
+      "status": "inactive",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1016",
+      "name": "Item 17",
+      "sku": "SKU-1016",
+      "category": "Software",
+      "stock": 161,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1017",
+      "name": "Item 18",
+      "sku": "SKU-1017",
+      "category": "Accessories",
+      "stock": 412,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1018",
+      "name": "Item 19",
+      "sku": "SKU-1018",
+      "category": "Hardware",
+      "stock": 368,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1019",
+      "name": "Item 20",
+      "sku": "SKU-1019",
+      "category": "Software",
+      "stock": 437,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1020",
+      "name": "Item 21",
+      "sku": "SKU-1020",
+      "category": "Accessories",
+      "stock": 484,
+      "status": "inactive",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1021",
+      "name": "Item 22",
+      "sku": "SKU-1021",
+      "category": "Hardware",
+      "stock": 36,
+      "status": "active",
+      "vendorId": "v2"
+    },
+    {
+      "id": "sku-1022",
+      "name": "Item 23",
+      "sku": "SKU-1022",
+      "category": "Software",
+      "stock": 481,
+      "status": "active",
+      "vendorId": "v1"
+    },
+    {
+      "id": "sku-1023",
+      "name": "Item 24",
+      "sku": "SKU-1023",
+      "category": "Accessories",
+      "stock": 316,
+      "status": "active",
+      "vendorId": "v2"
+    }
+  ],
+  "orders": [
+    {
+      "id": "INV-2000",
+      "date": "2024-03-06",
+      "customer": "Acme Co.",
+      "status": "cancelled",
+      "total": 1450
+    },
+    {
+      "id": "INV-2001",
+      "date": "2024-04-26",
+      "customer": "Globex",
+      "status": "fulfilled",
+      "total": 3093
+    },
+    {
+      "id": "INV-2002",
+      "date": "2024-07-16",
+      "customer": "Soylent",
+      "status": "cancelled",
+      "total": 1299
+    },
+    {
+      "id": "INV-2003",
+      "date": "2024-09-17",
+      "customer": "Initech",
+      "status": "fulfilled",
+      "total": 1770
+    },
+    {
+      "id": "INV-2004",
+      "date": "2024-02-12",
+      "customer": "Acme Co.",
+      "status": "fulfilled",
+      "total": 1048
+    },
+    {
+      "id": "INV-2005",
+      "date": "2024-01-21",
+      "customer": "Globex",
+      "status": "cancelled",
+      "total": 1259
+    },
+    {
+      "id": "INV-2006",
+      "date": "2024-11-16",
+      "customer": "Soylent",
+      "status": "pending",
+      "total": 1209
+    },
+    {
+      "id": "INV-2007",
+      "date": "2024-04-25",
+      "customer": "Initech",
+      "status": "fulfilled",
+      "total": 2627
+    },
+    {
+      "id": "INV-2008",
+      "date": "2024-09-22",
+      "customer": "Acme Co.",
+      "status": "cancelled",
+      "total": 5413
+    },
+    {
+      "id": "INV-2009",
+      "date": "2024-07-07",
+      "customer": "Globex",
+      "status": "pending",
+      "total": 1816
+    },
+    {
+      "id": "INV-2010",
+      "date": "2024-12-12",
+      "customer": "Soylent",
+      "status": "fulfilled",
+      "total": 4782
+    },
+    {
+      "id": "INV-2011",
+      "date": "2024-01-27",
+      "customer": "Initech",
+      "status": "cancelled",
+      "total": 1070
+    },
+    {
+      "id": "INV-2012",
+      "date": "2024-03-15",
+      "customer": "Acme Co.",
+      "status": "pending",
+      "total": 3190
+    },
+    {
+      "id": "INV-2013",
+      "date": "2024-08-15",
+      "customer": "Globex",
+      "status": "fulfilled",
+      "total": 4295
+    },
+    {
+      "id": "INV-2014",
+      "date": "2024-07-10",
+      "customer": "Soylent",
+      "status": "cancelled",
+      "total": 4841
+    },
+    {
+      "id": "INV-2015",
+      "date": "2024-11-26",
+      "customer": "Initech",
+      "status": "pending",
+      "total": 1406
+    },
+    {
+      "id": "INV-2016",
+      "date": "2024-06-10",
+      "customer": "Acme Co.",
+      "status": "fulfilled",
+      "total": 3571
+    },
+    {
+      "id": "INV-2017",
+      "date": "2024-04-10",
+      "customer": "Globex",
+      "status": "cancelled",
+      "total": 655
+    },
+    {
+      "id": "INV-2018",
+      "date": "2024-07-02",
+      "customer": "Soylent",
+      "status": "pending",
+      "total": 1731
+    },
+    {
+      "id": "INV-2019",
+      "date": "2024-03-19",
+      "customer": "Initech",
+      "status": "fulfilled",
+      "total": 963
+    },
+    {
+      "id": "INV-2020",
+      "date": "2024-04-09",
+      "customer": "Acme Co.",
+      "status": "cancelled",
+      "total": 718
+    },
+    {
+      "id": "INV-2021",
+      "date": "2024-07-09",
+      "customer": "Globex",
+      "status": "pending",
+      "total": 2660
+    },
+    {
+      "id": "INV-2022",
+      "date": "2024-12-01",
+      "customer": "Soylent",
+      "status": "fulfilled",
+      "total": 5259
+    },
+    {
+      "id": "INV-2023",
+      "date": "2024-03-28",
+      "customer": "Initech",
+      "status": "cancelled",
+      "total": 546
+    },
+    {
+      "id": "INV-2024",
+      "date": "2024-01-17",
+      "customer": "Acme Co.",
+      "status": "pending",
+      "total": 610
+    },
+    {
+      "id": "INV-2025",
+      "date": "2024-05-09",
+      "customer": "Globex",
+      "status": "fulfilled",
+      "total": 3077
+    },
+    {
+      "id": "INV-2026",
+      "date": "2024-02-03",
+      "customer": "Soylent",
+      "status": "cancelled",
+      "total": 1174
+    },
+    {
+      "id": "INV-2027",
+      "date": "2024-02-19",
+      "customer": "Initech",
+      "status": "pending",
+      "total": 2901
+    },
+    {
+      "id": "INV-2028",
+      "date": "2024-02-04",
+      "customer": "Acme Co.",
+      "status": "fulfilled",
+      "total": 1498
+    },
+    {
+      "id": "INV-2029",
+      "date": "2024-06-24",
+      "customer": "Globex",
+      "status": "cancelled",
+      "total": 5305
+    },
+    {
+      "id": "INV-2030",
+      "date": "2024-04-26",
+      "customer": "Soylent",
+      "status": "pending",
+      "total": 4978
+    },
+    {
+      "id": "INV-2031",
+      "date": "2024-12-10",
+      "customer": "Initech",
+      "status": "fulfilled",
+      "total": 1480
+    },
+    {
+      "id": "INV-2032",
+      "date": "2024-11-15",
+      "customer": "Acme Co.",
+      "status": "cancelled",
+      "total": 2248
+    },
+    {
+      "id": "INV-2033",
+      "date": "2024-04-01",
+      "customer": "Globex",
+      "status": "fulfilled",
+      "total": 1665
+    },
+    {
+      "id": "INV-2034",
+      "date": "2024-10-26",
+      "customer": "Soylent",
+      "status": "fulfilled",
+      "total": 3331
+    },
+    {
+      "id": "INV-2035",
+      "date": "2024-06-13",
+      "customer": "Initech",
+      "status": "cancelled",
+      "total": 3461
+    },
+    {
+      "id": "INV-2036",
+      "date": "2024-12-06",
+      "customer": "Acme Co.",
+      "status": "pending",
+      "total": 2490
+    },
+    {
+      "id": "INV-2037",
+      "date": "2024-09-12",
+      "customer": "Globex",
+      "status": "fulfilled",
+      "total": 1672
+    },
+    {
+      "id": "INV-2038",
+      "date": "2024-08-02",
+      "customer": "Soylent",
+      "status": "cancelled",
+      "total": 2302
+    },
+    {
+      "id": "INV-2039",
+      "date": "2024-08-11",
+      "customer": "Initech",
+      "status": "fulfilled",
+      "total": 5347
+    }
+  ],
+  "vendors": [
+    {
+      "id": "v1",
+      "name": "Acme Co.",
+      "rating": 4.6,
+      "email": "sales@acme.com",
+      "phone": "+1-555-1111",
+      "contracts": [
+        {
+          "id": "c1",
+          "title": "2024 Supply",
+          "start": "2024-01-01",
+          "end": "2024-12-31"
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "name": "Globex",
+      "rating": 4.2,
+      "email": "hello@globex.com",
+      "phone": "+1-555-2222",
+      "contracts": [
+        {
+          "id": "c2",
+          "title": "Preferred Vendor",
+          "start": "2023-01-01",
+          "end": "2025-12-31"
+        }
+      ]
+    }
+  ],
+  "preferences": {
+    "theme": "dark",
+    "notifications": true
+  },
+  "roles": [
+    {
+      "name": "admin",
+      "permissions": [
+        "inventory:write",
+        "orders:fulfill",
+        "settings:write"
+      ]
+    }
+  ],
+  "user": {
+    "id": "u1",
+    "name": "Aishik",
+    "email": "aishik@example.com",
+    "passwordHash": "057ba03d6c44104863dc7361fe4578965d1887360f90a0895882e58a6248fc86",
+    "activities": [
+      {
+        "id": "a1",
+        "type": "login",
+        "message": "Logged in",
+        "at": "2025-09-05T05:05:33.405Z"
+      }
+    ]
+  }
+}
