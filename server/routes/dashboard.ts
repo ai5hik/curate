@@ -1,10 +1,10 @@
 import path from "path";
 import fs from "fs";
+import path from "path";
 import { RequestHandler } from "express";
+import { getMetrics } from "../db";
 
 const uploadsDir = path.resolve(process.cwd(), "public", "uploads");
-
-import { getMetrics } from "../db";
 
 export const getDashboardMetrics: RequestHandler = async (_req, res) => {
   try {
