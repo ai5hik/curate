@@ -9,24 +9,33 @@ const {
 } = process.env;
 
 let pool: mysql.Pool | null = null;
+let dbAvailable = true;
 
 export async function getPool() {
   if (pool) return pool;
-  pool = mysql.createPool({
-    host: DB_HOST,
-    port: Number(DB_PORT || 3306),
-    user: DB_USER,
-    password: DB_PASS,
-    database: DB_NAME,
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0,
-  });
+  try {
+    pool = mysql.createPool({
+      host: DB_HOST,
+      port: Number(DB_PORT || 3306),
+      user: DB_USER,
+      password: DB_PASS,
+      database: DB_NAME,
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+    });
 
-  // Ensure schema exists
-  await ensureSchema(pool);
+    // Ensure schema exists
+    await ensureSchema(pool);
 
-  return pool;
+    dbAvailable = true;
+    return pool;
+  } catch (err) {
+    console.error('Could not connect to MySQL - continuing without DB:', err);
+    dbAvailable = false;
+    pool = null;
+    return null;
+  }
 }
 
 async function ensureSchema(p: mysql.Pool) {
@@ -90,7 +99,9 @@ async function ensureSchema(p: mysql.Pool) {
 }
 
 export async function insertFile(originalName: string, storedName: string, url: string, size: number) {
+  if (!dbAvailable) return null;
   const p = await getPool();
+  if (!p) return null;
   const [res] = await p.query<mysql.ResultSetHeader>(
     `INSERT INTO files (original_name, stored_name, url, size) VALUES (?, ?, ?, ?)`,
     [originalName, storedName, url, size]
@@ -100,27 +111,37 @@ export async function insertFile(originalName: string, storedName: string, url: 
 }
 
 export async function addSale(fileId: number | null, amount: number) {
+  if (!dbAvailable) return;
   const p = await getPool();
+  if (!p) return;
   await p.query(`INSERT INTO sales (file_id, amount) VALUES (?, ?);`, [fileId, amount]);
 }
 
 export async function addOrder(fileId: number | null, externalId: string | null, amount: number | null) {
+  if (!dbAvailable) return;
   const p = await getPool();
+  if (!p) return;
   await p.query(`INSERT INTO orders (file_id, external_id, amount) VALUES (?, ?, ?);`, [fileId, externalId, amount]);
 }
 
 export async function addInventoryItem(fileId: number | null, sku: string | null, qty: number | null) {
+  if (!dbAvailable) return;
   const p = await getPool();
+  if (!p) return;
   await p.query(`INSERT INTO inventory_items (file_id, sku, qty) VALUES (?, ?, ?);`, [fileId, sku, qty]);
 }
 
 export async function addVendor(fileId: number | null, name: string) {
+  if (!dbAvailable) return;
   const p = await getPool();
+  if (!p) return;
   await p.query(`INSERT INTO vendors (file_id, name) VALUES (?, ?);`, [fileId, name]);
 }
 
 export async function getMetrics() {
+  if (!dbAvailable) return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
   const p = await getPool();
+  if (!p) return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
   const [salesRes] = await p.query<any[]>(`SELECT COALESCE(SUM(amount),0) as total FROM sales;`);
   const [ordersRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM orders;`);
   const [inventoryRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM inventory_items;`);
