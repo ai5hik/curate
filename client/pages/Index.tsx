@@ -138,6 +138,25 @@ export default function Index() {
   const salesData = (salesDataQuery && salesDataQuery.length) ? salesDataQuery : (preview?.sales || localSales || []);
   const recentOrders = (recentOrdersQuery && recentOrdersQuery.length) ? recentOrdersQuery : (preview?.orders || []);
 
+  const { data: top4 = null } = useQuery({
+    queryKey: ['top4'],
+    queryFn: async () => {
+      try {
+        const res = await fetch('/api/top4');
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (err) {
+        console.error('top4 fetch failed', err);
+        return null;
+      }
+    },
+    refetchInterval: 0,
+  });
+
+  const top4Data = top4?.top || null;
+  const pieData = top4?.pie || null;
+  const PIE_COLORS = ['#4883e1', '#66b3ff', '#4dd0e1', '#9be26b'];
+
   const monthlyData = React.useMemo(() => {
     // aggregate salesData by month name for current year
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
