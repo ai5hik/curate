@@ -70,6 +70,9 @@ export function createServer() {
   // Sales list
   app.get('/api/sales', listSales);
 
+  // Preview XLSB (parse file on the fly and return aggregated data without DB writes)
+  app.get('/api/preview-xlsb', previewXlsb);
+
   // XLSB import (download XLSB, parse and upsert into DB)
   app.post('/api/import-xlsb', express.json(), importXlsb);
 
