@@ -352,11 +352,15 @@ function StatCard({ title, value, trend }: { title: string; value: string; trend
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-sm text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="text-sm text-muted-foreground truncate">{title}</CardTitle>
       </CardHeader>
-      <CardContent className="flex items-end justify-between">
-        <div className="text-2xl font-bold">{value}</div>
-        <Badge variant="secondary">{trend}</Badge>
+      <CardContent className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-tight break-words">{value}</div>
+        </div>
+        <div className="flex-shrink-0">
+          <Badge variant="secondary">{trend}</Badge>
+        </div>
       </CardContent>
     </Card>
   );
