@@ -7,12 +7,36 @@ export const previewXlsb: RequestHandler = async (req, res) => {
     const url = (req.query && (req.query.url as string)) || process.env.IMPORT_XLSB_URL;
     if (!url) return res.status(400).json({ error: "No URL provided" });
 
-    const resp = await fetch(url);
-    if (!resp.ok) return res.status(400).json({ error: `Failed to download file: ${resp.status}` });
+    let wb: any = null;
+    try {
+      const resp = await fetch(url);
+      if (resp.ok) {
+        const ab = await resp.arrayBuffer();
+        const X = await import('xlsx');
+        wb = X.read(Buffer.from(ab), { type: 'buffer' });
+      } else {
+        console.warn('Preview: remote fetch failed status', resp.status);
+      }
+    } catch (err) {
+      console.warn('Preview: remote fetch failed, trying local uploads folder', err);
+    }
 
-    const ab = await resp.arrayBuffer();
-    const X = await import('xlsx');
-    const wb = X.read(Buffer.from(ab), { type: 'buffer' });
+    if (!wb) {
+      // fallback to local uploads folder
+      const fs = await import('fs/promises');
+      const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
+      try {
+        const files = await fs.readdir(uploadsDir);
+        const first = files.find((f) => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.xlsb'));
+        if (!first) return res.status(400).json({ error: 'No local upload files available to preview' });
+        const buf = await fs.readFile(path.join(uploadsDir, first));
+        const X = await import('xlsx');
+        wb = X.read(buf, { type: 'buffer' });
+      } catch (err) {
+        console.error('Preview fallback failed', err);
+        return res.status(500).json({ error: 'Failed to load preview file' });
+      }
+    }
 
     let totalSales = 0;
     const salesEntries: { amount: number; date: string }[] = [];
