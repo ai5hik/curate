@@ -147,6 +147,19 @@ function Header() {
         <Separator orientation="vertical" className="mx-2 h-5" />
         <div className="relative ml-auto flex w-full max-w-xl items-center gap-2">
           <Input placeholder="Search modules, orders, vendors..." className="h-9" />
+          <Button variant="outline" size="sm" className="hidden md:inline" onClick={async ()=>{
+            try{
+              const url = "https://cdn.builder.io/o/assets%2Fb75c651d7af84fa9a5409e2761cb0c77%2F48613ba954644ce28ccfcc601aeb5aa3?alt=media&token=fd3d22f0-81a2-4867-acd7-5d3d42ee79bf&apiKey=b75c651d7af84fa9a5409e2761cb0c77";
+              const res = await fetch('/api/import-xlsb', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+              const json = await res.json();
+              if(!res.ok) throw new Error(json.error || 'Import failed');
+              alert(`Import complete: ${JSON.stringify(json.results)}`);
+              window.location.reload();
+            }catch(err:any){
+              alert('Import error: '+(err.message||err));
+              console.error(err);
+            }
+          }}>Import XLSB</Button>
           <Button variant="ghost" size="icon" aria-label="Notifications">
             <Bell className="size-5" />
           </Button>
