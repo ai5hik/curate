@@ -263,13 +263,17 @@ export default function Index() {
             {pieData && pieData.length ? (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={(entry) => `${entry.name}: ${Math.round(entry.percent)}%`}>
+                  <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={40} outerRadius={80} labelLine={false} label={({ percent }) => `${Math.round((percent || 0) * 100)}%`}>
                     {pieData.map((_, idx) => (
                       <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
                     ))}
                   </Pie>
-                  <RTooltip />
-                  <Legend />
+                  <RTooltip formatter={(value:any, name:any, props:any)=>[value, name]} />
+                  <Legend formatter={(value:any, entry:any) => {
+                    // show percent in legend if available
+                    const e = pieData.find((p:any)=>p.name===value);
+                    return e ? `${value} (${Math.round(e.percent||0)}%)` : value;
+                  }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
