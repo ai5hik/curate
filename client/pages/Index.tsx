@@ -34,7 +34,7 @@ export default function Index() {
     refetchInterval: 30000,
   });
 
-  const monthlyData = useMemo(
+  const monthlyData = React.useMemo(
     () => [
       { month: "Jan", sales: 12000 },
       { month: "Feb", sales: 14500 },
@@ -52,7 +52,7 @@ export default function Index() {
     [],
   );
 
-  const annualData = useMemo(
+  const annualData = React.useMemo(
     () => [
       { year: "2021", revenue: 210000 },
       { year: "2022", revenue: 260000 },
