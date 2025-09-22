@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/chart";
 import { Bar, BarChart, Line, LineChart, XAxis, YAxis, CartesianGrid } from "recharts";
 import { Download } from "lucide-react";
+import React, { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Index() {
@@ -20,11 +21,14 @@ export default function Index() {
     queryFn: async () => {
       try {
         const res = await fetch("/api/dashboard-metrics");
-        if (!res.ok) throw new Error("Failed to load metrics");
+        if (!res.ok) {
+          console.error('dashboard fetch non-ok', res.status, await res.text());
+          return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
+        }
         return res.json();
       } catch (err) {
         console.error('dashboard metrics fetch failed', err);
-        throw err;
+        return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
       }
     },
     refetchInterval: 30000,
