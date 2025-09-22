@@ -35,7 +35,9 @@ export const top4: RequestHandler = async (req, res) => {
     }
 
     const X = await import('xlsx');
-    const sums: Record<string, number> = {};
+
+    // Track per-column stats to detect numeric columns and avoid columns like 'address' that contain numbers
+    const colStats: Record<string, { numericCount: number; totalCount: number; sum: number }> = {};
 
     for (const sheetName of wb.SheetNames) {
       const ws = wb.Sheets[sheetName];
@@ -44,28 +46,52 @@ export const top4: RequestHandler = async (req, res) => {
       for (const row of json) {
         for (const key of Object.keys(row)) {
           const val = row[key];
-          // Normalize numeric strings with currency symbols
-          if (val == null) continue;
+          if (val == null) {
+            // still count as present
+            colStats[key] = colStats[key] || { numericCount: 0, totalCount: 0, sum: 0 };
+            colStats[key].totalCount += 1;
+            continue;
+          }
+
+          colStats[key] = colStats[key] || { numericCount: 0, totalCount: 0, sum: 0 };
+          colStats[key].totalCount += 1;
+
+          // detect numeric-like values
           let num: number | null = null;
           if (typeof val === 'number') num = val;
           else if (typeof val === 'string') {
+            // remove common currency symbols, commas, spaces
             const cleaned = val.replace(/[^0-9.\-]/g, '');
             if (cleaned !== '' && !Number.isNaN(Number(cleaned))) {
               num = Number(cleaned);
             }
           }
+
           if (num !== null && !isNaN(num)) {
-            const name = key.trim();
-            sums[name] = (sums[name] || 0) + num;
+            colStats[key].numericCount += 1;
+            colStats[key].sum += num;
           }
         }
       }
     }
 
-    // Convert to array and pick top 4 by absolute total
-    const arr = Object.keys(sums).map((k) => ({ name: k, total: sums[k] }));
-    arr.sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
-    const top = arr.slice(0, 4);
+    // Blacklist columns that shouldn't be treated as numeric totals even if they contain numbers
+    const blacklistRegex = /address|addr|street|city|state|country|zip|postal|phone|email|name|contact/i;
+
+    // Determine candidate numeric columns: require a minimum numeric ratio and a minimum numericCount
+    const candidates: { name: string; total: number; numericCount: number; totalCount: number }[] = [];
+    for (const key of Object.keys(colStats)) {
+      const stats = colStats[key];
+      const numericRatio = stats.numericCount / Math.max(1, stats.totalCount);
+      // require at least 40% numeric and at least 3 numeric values
+      if (stats.numericCount >= 3 && numericRatio >= 0.4 && !blacklistRegex.test(key)) {
+        candidates.push({ name: key.trim(), total: stats.sum, numericCount: stats.numericCount, totalCount: stats.totalCount });
+      }
+    }
+
+    // Sort by absolute total
+    candidates.sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
+    const top = candidates.slice(0, 4);
 
     // Build pie distribution
     const totalSum = top.reduce((s, t) => s + Math.abs(t.total), 0) || 1;
