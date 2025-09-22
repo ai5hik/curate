@@ -12,6 +12,7 @@ import { getProfile, changePassword } from "./routes/profile";
 import { handleUpload, uploadMiddleware } from "./routes/upload";
 import { listUploads, getUploadContent, replaceUpload } from "./routes/uploads";
 import { getDashboardMetrics } from "./routes/dashboard";
+import { importXlsb } from "./routes/import";
 
 export function createServer() {
   const app = express();
