@@ -15,6 +15,7 @@ import { getDashboardMetrics } from "./routes/dashboard";
 import { importXlsb } from "./routes/import";
 import { listSales } from "./routes/sales";
 import { previewXlsb } from "./routes/preview";
+import { top4 } from "./routes/top4";
 
 export function createServer() {
   const app = express();
