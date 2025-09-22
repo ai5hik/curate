@@ -253,6 +253,30 @@ export default function Index() {
             </ChartContainer>
           </CardContent>
         </Card>
+
+        {/* Pie chart for top 4 parameters */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Top 4 Parameters</CardTitle>
+          </CardHeader>
+          <CardContent className="h-[280px] flex items-center justify-center">
+            {pieData && pieData.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={(entry) => `${entry.name}: ${Math.round(entry.percent)}%`}>
+                    {pieData.map((_, idx) => (
+                      <Cell key={idx} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <RTooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="text-muted-foreground">No distribution available</div>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
