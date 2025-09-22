@@ -127,11 +127,82 @@ export async function addSale(fileId: number | null, amount: number) {
   await p.query(`INSERT INTO sales (file_id, amount) VALUES (?, ?);`, [fileId, amount]);
 }
 
-export async function addOrder(fileId: number | null, externalId: string | null, amount: number | null) {
+export async function addOrder(fileId: number | null, externalId: string | null, amount: number | null, customer: string | null = null) {
   if (!dbAvailable) return;
   const p = await getPool();
   if (!p) return;
-  await p.query(`INSERT INTO orders (file_id, external_id, amount) VALUES (?, ?, ?);`, [fileId, externalId, amount]);
+  await p.query(`INSERT INTO orders (file_id, external_id, amount, customer) VALUES (?, ?, ?, ?);`, [fileId, externalId, amount, customer]);
+}
+
+export async function updateOrderStatus(orderIdentifier: string, status: string) {
+  if (!dbAvailable) return false;
+  const p = await getPool();
+  if (!p) return false;
+  // try update by external_id first, then by id numeric
+  const [res] = await p.query(`UPDATE orders SET status = ? WHERE external_id = ?`, [status, orderIdentifier]);
+  // @ts-ignore
+  if ((res as any).affectedRows && (res as any).affectedRows > 0) return true;
+  // try by numeric id
+  const idNum = Number(orderIdentifier);
+  if (!isNaN(idNum)) {
+    const [r2] = await p.query(`UPDATE orders SET status = ? WHERE id = ?`, [status, idNum]);
+    // @ts-ignore
+    return (r2 as any).affectedRows > 0;
+  }
+  return false;
+}
+
+export async function listOrdersDB(search?: string, status?: string) {
+  if (!dbAvailable) return [];
+  const p = await getPool();
+  if (!p) return [];
+  let sql = `SELECT id, file_id, external_id, amount, customer, status, created_at FROM orders`;
+  const params: any[] = [];
+  const clauses: string[] = [];
+  if (status) {
+    clauses.push(`status = ?`);
+    params.push(status);
+  }
+  if (search) {
+    clauses.push(`(external_id LIKE ? OR customer LIKE ? or id LIKE ?)`);
+    params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+  }
+  if (clauses.length) sql += ` WHERE ` + clauses.join(' AND ');
+  sql += ` ORDER BY created_at DESC LIMIT 1000`;
+  const [rows] = await p.query<any[]>(sql, params);
+  return rows.map((r) => ({ id: r.external_id || String(r.id), date: r.created_at, customer: r.customer || '', status: r.status || 'pending', total: Number(r.amount || 0) }));
+}
+
+export async function listInventoryDB(search?: string, status?: string, category?: string, vendorId?: string) {
+  if (!dbAvailable) return [];
+  const p = await getPool();
+  if (!p) return [];
+  let sql = `SELECT id, file_id, sku, qty, created_at FROM inventory_items`;
+  const params: any[] = [];
+  const clauses: string[] = [];
+  if (search) {
+    clauses.push(`(sku LIKE ?)`);
+    params.push(`%${search}%`);
+  }
+  if (clauses.length) sql += ` WHERE ` + clauses.join(' AND ');
+  sql += ` ORDER BY id DESC LIMIT 1000`;
+  const [rows] = await p.query<any[]>(sql, params);
+  return rows.map((r) => ({ id: String(r.id), name: r.sku || '', sku: r.sku || '', category: '', stock: Number(r.qty || 0), status: 'active', vendorId: '' }));
+}
+
+export async function listVendorsDB(search?: string) {
+  if (!dbAvailable) return [];
+  const p = await getPool();
+  if (!p) return [];
+  let sql = `SELECT id, file_id, name, created_at FROM vendors`;
+  const params: any[] = [];
+  if (search) {
+    sql += ` WHERE name LIKE ?`;
+    params.push(`%${search}%`);
+  }
+  sql += ` ORDER BY name LIMIT 1000`;
+  const [rows] = await p.query<any[]>(sql, params);
+  return rows.map((r) => ({ id: String(r.id), name: r.name }));
 }
 
 export async function addInventoryItem(fileId: number | null, sku: string | null, qty: number | null) {
