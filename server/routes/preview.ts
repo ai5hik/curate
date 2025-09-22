@@ -7,12 +7,14 @@ export const previewXlsb: RequestHandler = async (req, res) => {
     const url = (req.query && (req.query.url as string)) || process.env.IMPORT_XLSB_URL;
     if (!url) return res.status(400).json({ error: "No URL provided" });
 
+    // load xlsx library once and ensure available in this scope
+    const X = await import('xlsx');
+
     let wb: any = null;
     try {
       const resp = await fetch(url);
       if (resp.ok) {
         const ab = await resp.arrayBuffer();
-        const X = await import('xlsx');
         wb = X.read(Buffer.from(ab), { type: 'buffer' });
       } else {
         console.warn('Preview: remote fetch failed status', resp.status);
@@ -30,7 +32,6 @@ export const previewXlsb: RequestHandler = async (req, res) => {
         const first = files.find((f) => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.xlsb'));
         if (!first) return res.status(400).json({ error: 'No local upload files available to preview' });
         const buf = await fs.readFile(path.join(uploadsDir, first));
-        const X = await import('xlsx');
         wb = X.read(buf, { type: 'buffer' });
       } catch (err) {
         console.error('Preview fallback failed', err);
