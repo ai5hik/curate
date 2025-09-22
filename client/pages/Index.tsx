@@ -154,9 +154,10 @@ export default function Index() {
     queryKey: ['top4'],
     queryFn: async () => {
       try {
-        const res = await fetch('/api/top4');
-        if (!res.ok) return null;
-        return await res.json();
+        const remoteUrl = 'https://cdn.builder.io/o/assets%2Fb75c651d7af84fa9a5409e2761cb0c77%2F48613ba954644ce28ccfcc601aeb5aa3?alt=media&token=fd3d22f0-81a2-4867-acd7-5d3d42ee79bf&apiKey=b75c651d7af84fa9a5409e2761cb0c77';
+      const res = await fetch('/api/top4?url=' + encodeURIComponent(remoteUrl));
+      if (!res.ok) return null;
+      return await res.json();
       } catch (err) {
         console.error('top4 fetch failed', err);
         return null;
