@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/chart";
 import { Bar, BarChart, Line, LineChart, XAxis, YAxis, CartesianGrid } from "recharts";
 import { Download } from "lucide-react";
-import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Index() {
