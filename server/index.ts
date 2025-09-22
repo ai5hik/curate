@@ -65,6 +65,9 @@ export function createServer() {
   // Dashboard metrics (derived from last two uploads)
   app.get('/api/dashboard-metrics', getDashboardMetrics);
 
+  // Sales list
+  app.get('/api/sales', listSales);
+
   // XLSB import (download XLSB, parse and upsert into DB)
   app.post('/api/import-xlsb', express.json(), importXlsb);
 
