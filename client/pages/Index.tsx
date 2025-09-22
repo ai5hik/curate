@@ -178,18 +178,13 @@ export default function Index() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {[
-                  { id: "INV-2031", date: "2024-08-02", customer: "Acme Co.", status: "Fulfilled" },
-                  { id: "INV-2032", date: "2024-08-03", customer: "Globex", status: "Pending" },
-                  { id: "INV-2033", date: "2024-08-06", customer: "Soylent", status: "Fulfilled" },
-                  { id: "INV-2034", date: "2024-08-08", customer: "Initech", status: "Cancelled" },
-                ].map((o) => (
+                {recentOrders.map((o: any) => (
                   <TableRow key={o.id}>
                     <TableCell className="font-medium">{o.id}</TableCell>
-                    <TableCell>{o.date}</TableCell>
-                    <TableCell>{o.customer}</TableCell>
+                    <TableCell>{new Date(o.date).toLocaleDateString()}</TableCell>
+                    <TableCell>{o.customer || "—"}</TableCell>
                     <TableCell className="text-right">
-                      <OrderBadge status={o.status} />
+                      <OrderBadge status={o.status || "pending"} />
                     </TableCell>
                   </TableRow>
                 ))}
