@@ -36,14 +36,26 @@ export default function Index() {
   const { data: preview = null, refetch: refetchPreview } = useQuery({
     queryKey: ["preview-xlsb"],
     queryFn: async () => {
+      const remoteUrl = 'https://cdn.builder.io/o/assets%2Fb75c651d7af84fa9a5409e2761cb0c77%2F48613ba954644ce28ccfcc601aeb5aa3?alt=media&token=fd3d22f0-81a2-4867-acd7-5d3d42ee79bf&apiKey=b75c651d7af84fa9a5409e2761cb0c77';
+      const encoded = '/api/preview-xlsb?url=' + encodeURIComponent(remoteUrl);
       try {
-        // default to the known URL so users get visible data without DB
-        const url = '/api/preview-xlsb?url=' + encodeURIComponent('https://cdn.builder.io/o/assets%2Fb75c651d7af84fa9a5409e2761cb0c77%2F48613ba954644ce28ccfcc601aeb5aa3?alt=media&token=fd3d22f0-81a2-4867-acd7-5d3d42ee79bf&apiKey=b75c651d7af84fa9a5409e2761cb0c77');
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        return await res.json();
+        const res = await fetch(encoded);
+        if (!res.ok) {
+          console.warn('preview remote returned non-ok', res.status);
+        } else {
+          return await res.json();
+        }
       } catch (err) {
-        console.error('preview fetch failed', err);
+        console.warn('preview remote fetch failed, will try local fallback', err);
+      }
+
+      // fallback to server-side local preview (no url) which reads public/uploads
+      try {
+        const res2 = await fetch('/api/preview-xlsb');
+        if (!res2.ok) return null;
+        return await res2.json();
+      } catch (err) {
+        console.error('preview fetch failed (both remote and local)', err);
         return null;
       }
     },
