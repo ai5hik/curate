@@ -18,7 +18,7 @@ export const top4: RequestHandler = async (req, res) => {
       }
     }
 
-    if (url) {
+    if (process.env.ALLOW_REMOTE_FETCH === 'true' && url) {
       wb = await tryLoadFromUrl(url);
     }
 
@@ -29,7 +29,7 @@ export const top4: RequestHandler = async (req, res) => {
       const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
       const files = await fs.readdir(uploadsDir);
       const first = files.find((f) => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.xlsb'));
-      if (!first) return res.status(400).json({ error: 'No file available' });
+      if (!first) return res.status(400).json({ error: 'No file available (remote fetch disabled)' });
       const buf = await fs.readFile(path.join(uploadsDir, first));
       wb = X.read(buf, { type: 'buffer' });
     }
