@@ -63,7 +63,10 @@ export default function AppLayout() {
       <Sidebar collapsible="icon">
         <SidebarHeader>
           <Link to="/" className="flex items-center gap-2 px-2 py-1.5">
-            <div className="h-8 w-5 flex-1 rounded-md bg-primary text-primary-foreground grid place-items-center font-semibold"><p>C</p></div>
+            <div className="h-8 px-3 rounded-md bg-primary text-primary-foreground grid place-items-center font-semibold shadow-sm">
+              <span className="hidden group-data-[state=collapsed]:inline">C</span>
+              <span className="inline group-data-[state=collapsed]:hidden">Curate</span>
+            </div>
           </Link>
         </SidebarHeader>
         <SidebarContent>
