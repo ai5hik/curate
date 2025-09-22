@@ -14,6 +14,7 @@ import { listUploads, getUploadContent, replaceUpload } from "./routes/uploads";
 import { getDashboardMetrics } from "./routes/dashboard";
 import { importXlsb } from "./routes/import";
 import { listSales } from "./routes/sales";
+import { previewXlsb } from "./routes/preview";
 
 export function createServer() {
   const app = express();
