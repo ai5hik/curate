@@ -180,10 +180,19 @@ export default function Index() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <StatCard title="Total Sales" value={isLoading ? "Loading..." : fmtCurrency(metrics?.totalSales ?? 0)} trend="" />
-        <StatCard title="Orders" value={isLoading ? "Loading..." : String(metrics?.orders ?? 0)} trend="" />
-        <StatCard title="Inventory Items" value={isLoading ? "Loading..." : String(metrics?.inventoryItems ?? 0)} trend="" />
-        <StatCard title="Vendors" value={isLoading ? "Loading..." : String(metrics?.vendors ?? 0)} trend="" />
+        {/* Dynamic Top 4 KPIs from XLSB */}
+        {top4Data && top4Data.length ? (
+          top4Data.map((t: any) => (
+            <StatCard key={t.name} title={t.name} value={fmtCurrency(t.total)} trend="" />
+          ))
+        ) : (
+          <>
+            <StatCard title="Total Sales" value={isLoading ? "Loading..." : fmtCurrency(metrics?.totalSales ?? 0)} trend="" />
+            <StatCard title="Orders" value={isLoading ? "Loading..." : String(metrics?.orders ?? 0)} trend="" />
+            <StatCard title="Inventory Items" value={isLoading ? "Loading..." : String(metrics?.inventoryItems ?? 0)} trend="" />
+            <StatCard title="Vendors" value={isLoading ? "Loading..." : String(metrics?.vendors ?? 0)} trend="" />
+          </>
+        )}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
