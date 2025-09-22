@@ -5,32 +5,35 @@ import path from "path";
 export const previewXlsb: RequestHandler = async (req, res) => {
   try {
     const url = (req.query && (req.query.url as string)) || process.env.IMPORT_XLSB_URL;
-    if (!url) return res.status(400).json({ error: "No URL provided" });
 
-    // load xlsx library once and ensure available in this scope
+    // load xlsx library once
     const X = await import('xlsx');
 
+    // For safety, remote fetch is disabled by default to avoid large downloads and OOM in the dev container.
+    // To allow remote fetch (at your own risk), set environment variable ALLOW_REMOTE_FETCH=true.
     let wb: any = null;
-    try {
-      const resp = await fetch(url);
-      if (resp.ok) {
-        const ab = await resp.arrayBuffer();
-        wb = X.read(Buffer.from(ab), { type: 'buffer' });
-      } else {
-        console.warn('Preview: remote fetch failed status', resp.status);
+    if (process.env.ALLOW_REMOTE_FETCH === 'true' && url) {
+      try {
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const ab = await resp.arrayBuffer();
+          wb = X.read(Buffer.from(ab), { type: 'buffer' });
+        } else {
+          console.warn('Preview: remote fetch failed status', resp.status);
+        }
+      } catch (err) {
+        console.warn('Preview: remote fetch failed, falling back to local', err);
       }
-    } catch (err) {
-      console.warn('Preview: remote fetch failed, trying local uploads folder', err);
     }
 
+    // Always prefer a local uploaded file (safer)
     if (!wb) {
-      // fallback to local uploads folder
       const fs = await import('fs/promises');
       const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
       try {
         const files = await fs.readdir(uploadsDir);
         const first = files.find((f) => f.endsWith('.xlsx') || f.endsWith('.xls') || f.endsWith('.xlsb'));
-        if (!first) return res.status(400).json({ error: 'No local upload files available to preview' });
+        if (!first) return res.status(400).json({ error: 'No local upload files available to preview (remote fetch disabled)' });
         const buf = await fs.readFile(path.join(uploadsDir, first));
         wb = X.read(buf, { type: 'buffer' });
       } catch (err) {
