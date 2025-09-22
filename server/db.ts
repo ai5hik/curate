@@ -73,10 +73,15 @@ async function ensureSchema(p: mysql.Pool) {
         file_id BIGINT NULL,
         external_id VARCHAR(255) NULL,
         amount DECIMAL(18,2) NULL,
+        customer VARCHAR(1024) NULL,
+        status VARCHAR(50) DEFAULT 'pending',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (file_id) REFERENCES files(id) ON DELETE SET NULL
       );
     `);
+    // Ensure columns exist for older schemas
+    try { await conn.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer VARCHAR(1024) NULL`); } catch(e){}
+    try { await conn.query(`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'pending'`); } catch(e){}
 
     await conn.query(`
       CREATE TABLE IF NOT EXISTS inventory_items (
