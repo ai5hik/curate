@@ -50,7 +50,7 @@ export default function Index() {
     refetchInterval: 0,
   });
 
-  const { data: salesData = [] } = useQuery({
+  const { data: salesDataQuery = [] } = useQuery({
     queryKey: ["sales"],
     queryFn: async () => {
       try {
@@ -66,7 +66,7 @@ export default function Index() {
     refetchInterval: 30000,
   });
 
-  const { data: recentOrders = [] } = useQuery({
+  const { data: recentOrdersQuery = [] } = useQuery({
     queryKey: ["orders", { limit: 10 }],
     queryFn: async () => {
       try {
@@ -81,6 +81,62 @@ export default function Index() {
     },
     refetchInterval: 30000,
   });
+
+  // Client-side fallback: if no server data, parse a bundled sample xlsx in public/uploads
+  const [localSales, setLocalSales] = React.useState<any[] | null>(null);
+  React.useEffect(() => {
+    (async () => {
+      if ((salesDataQuery && salesDataQuery.length) || (preview && preview.sales && preview.sales.length)) return;
+      try {
+        const X = await import('xlsx');
+        // Try known sample file names in public/uploads
+        const candidates = [
+          '/uploads/1757310384952-565425689.xlsx',
+          '/uploads/1757739696154-376610430.xlsx',
+        ];
+        let buf: ArrayBuffer | null = null;
+        let found = '';
+        for (const c of candidates) {
+          try {
+            const r = await fetch(c);
+            if (!r.ok) continue;
+            buf = await r.arrayBuffer();
+            found = c;
+            break;
+          } catch (err) {
+            // ignore
+          }
+        }
+        if (!buf) return;
+        const wb = X.read(new Uint8Array(buf), { type: 'array' });
+        // find a sheet that looks like sales
+        let sales: any[] = [];
+        for (const name of wb.SheetNames) {
+          const ws = wb.Sheets[name];
+          const json = X.utils.sheet_to_json(ws, { defval: null });
+          if (!json || !json.length) continue;
+          const sample = json[0];
+          const keys = Object.keys(sample).map(k => k.toLowerCase());
+          if (keys.some(k => k.includes('amount') || k.includes('total')) || name.toLowerCase().includes('sale') ) {
+            for (const row of json) {
+              const amtKey = Object.keys(row).find(k => /amount|total|value/i.test(k));
+              const dateKey = Object.keys(row).find(k => /date|timestamp|created/i.test(k));
+              const amt = amtKey ? Number(String(row[amtKey] || '').replace(/[^0-9.-]/g, '')) || 0 : 0;
+              const date = dateKey ? new Date(String(row[dateKey])).toISOString() : new Date().toISOString();
+              sales.push({ amount: amt, date });
+            }
+            break;
+          }
+        }
+        if (sales.length) setLocalSales(sales);
+      } catch (err) {
+        console.error('local xlsx parse failed', err);
+      }
+    })();
+  }, [salesDataQuery, preview]);
+
+  const salesData = (salesDataQuery && salesDataQuery.length) ? salesDataQuery : (preview?.sales || localSales || []);
+  const recentOrders = (recentOrdersQuery && recentOrdersQuery.length) ? recentOrdersQuery : (preview?.orders || []);
 
   const monthlyData = React.useMemo(() => {
     // aggregate salesData by month name for current year
