@@ -201,9 +201,11 @@ export default function Index() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Dynamic Top 4 KPIs from XLSB */}
         {top4Data && top4Data.length ? (
-          top4Data.map((t: any) => (
-            <StatCard key={t.name} title={t.name} value={fmtCurrency(t.total)} trend="" />
-          ))
+          top4Data.map((t: any) => {
+            const isCurrency = /(?:amount|total|price|revenue|sales|cost|paid)/i.test(t.name);
+            const display = isCurrency ? fmtCurrency(t.total) : Number(t.total).toLocaleString();
+            return <StatCard key={t.name} title={t.name} value={display} trend="" />;
+          })
         ) : (
           <>
             <StatCard title="Total Sales" value={isLoading ? "Loading..." : fmtCurrency(metrics?.totalSales ?? 0)} trend="" />
