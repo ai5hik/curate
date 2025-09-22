@@ -33,17 +33,34 @@ export default function Index() {
     refetchInterval: 30000,
   });
 
+  const { data: preview = null, refetch: refetchPreview } = useQuery({
+    queryKey: ["preview-xlsb"],
+    queryFn: async () => {
+      try {
+        // default to the known URL so users get visible data without DB
+        const url = '/api/preview-xlsb?url=' + encodeURIComponent('https://cdn.builder.io/o/assets%2Fb75c651d7af84fa9a5409e2761cb0c77%2F48613ba954644ce28ccfcc601aeb5aa3?alt=media&token=fd3d22f0-81a2-4867-acd7-5d3d42ee79bf&apiKey=b75c651d7af84fa9a5409e2761cb0c77');
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (err) {
+        console.error('preview fetch failed', err);
+        return null;
+      }
+    },
+    refetchInterval: 0,
+  });
+
   const { data: salesData = [] } = useQuery({
     queryKey: ["sales"],
     queryFn: async () => {
       try {
         const res = await fetch('/api/sales');
-        if (!res.ok) return [];
+        if (!res.ok) return preview?.sales || [];
         const j = await res.json();
-        return j.items || [];
+        return j.items || preview?.sales || [];
       } catch (err) {
         console.error('sales fetch failed', err);
-        return [];
+        return preview?.sales || [];
       }
     },
     refetchInterval: 30000,
@@ -54,12 +71,12 @@ export default function Index() {
     queryFn: async () => {
       try {
         const res = await fetch('/api/orders?limit=10');
-        if (!res.ok) return [];
+        if (!res.ok) return preview?.orders || [];
         const j = await res.json();
-        return j.items || [];
+        return j.items || preview?.orders || [];
       } catch (err) {
         console.error('orders fetch failed', err);
-        return [];
+        return preview?.orders || [];
       }
     },
     refetchInterval: 30000,
