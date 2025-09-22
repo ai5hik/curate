@@ -205,6 +205,14 @@ export async function listVendorsDB(search?: string) {
   return rows.map((r) => ({ id: String(r.id), name: r.name }));
 }
 
+export async function listSalesDB(limit = 1000) {
+  if (!dbAvailable) return [];
+  const p = await getPool();
+  if (!p) return [];
+  const [rows] = await p.query<any[]>(`SELECT id, file_id, amount, created_at FROM sales ORDER BY created_at DESC LIMIT ?`, [Number(limit)]);
+  return rows.map((r) => ({ id: String(r.id), amount: Number(r.amount || 0), date: r.created_at }));
+}
+
 export async function addInventoryItem(fileId: number | null, sku: string | null, qty: number | null) {
   if (!dbAvailable) return;
   const p = await getPool();
