@@ -74,6 +74,9 @@ export function createServer() {
   // Preview XLSB (parse file on the fly and return aggregated data without DB writes)
   app.get('/api/preview-xlsb', previewXlsb);
 
+  // Top 4 numeric parameters for KPIs
+  app.get('/api/top4', top4);
+
   // XLSB import (download XLSB, parse and upsert into DB)
   app.post('/api/import-xlsb', express.json(), importXlsb);
 
