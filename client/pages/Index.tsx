@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/chart";
 import { Bar, BarChart, Line, LineChart, XAxis, YAxis, CartesianGrid } from "recharts";
 import { Download } from "lucide-react";
-import { useMemo } from "react";
+import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Index() {
@@ -34,33 +34,62 @@ export default function Index() {
     refetchInterval: 30000,
   });
 
-  const monthlyData = React.useMemo(
-    () => [
-      { month: "Jan", sales: 12000 },
-      { month: "Feb", sales: 14500 },
-      { month: "Mar", sales: 9800 },
-      { month: "Apr", sales: 16800 },
-      { month: "May", sales: 18400 },
-      { month: "Jun", sales: 21000 },
-      { month: "Jul", sales: 19500 },
-      { month: "Aug", sales: 22200 },
-      { month: "Sep", sales: 23800 },
-      { month: "Oct", sales: 25000 },
-      { month: "Nov", sales: 27000 },
-      { month: "Dec", sales: 32000 },
-    ],
-    [],
-  );
+  const { data: salesData = [] } = useQuery({
+    queryKey: ["sales"],
+    queryFn: async () => {
+      try {
+        const res = await fetch('/api/sales');
+        if (!res.ok) return [];
+        const j = await res.json();
+        return j.items || [];
+      } catch (err) {
+        console.error('sales fetch failed', err);
+        return [];
+      }
+    },
+    refetchInterval: 30000,
+  });
 
-  const annualData = React.useMemo(
-    () => [
-      { year: "2021", revenue: 210000 },
-      { year: "2022", revenue: 260000 },
-      { year: "2023", revenue: 305000 },
-      { year: "2024", revenue: 342000 },
-    ],
-    [],
-  );
+  const { data: recentOrders = [] } = useQuery({
+    queryKey: ["orders", { limit: 10 }],
+    queryFn: async () => {
+      try {
+        const res = await fetch('/api/orders?limit=10');
+        if (!res.ok) return [];
+        const j = await res.json();
+        return j.items || [];
+      } catch (err) {
+        console.error('orders fetch failed', err);
+        return [];
+      }
+    },
+    refetchInterval: 30000,
+  });
+
+  const monthlyData = React.useMemo(() => {
+    // aggregate salesData by month name for current year
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const out = months.map((m) => ({ month: m, sales: 0 }));
+    const now = new Date();
+    const year = now.getFullYear();
+    for (const s of salesData) {
+      const d = new Date(s.date);
+      if (d.getFullYear() !== year) continue;
+      const idx = d.getMonth();
+      out[idx].sales += Number(s.amount || 0);
+    }
+    return out;
+  }, [salesData]);
+
+  const annualData = React.useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const s of salesData) {
+      const d = new Date(s.date);
+      const y = String(d.getFullYear());
+      map[y] = (map[y] || 0) + Number(s.amount || 0);
+    }
+    return Object.keys(map).sort().map((y) => ({ year: y, revenue: map[y] }));
+  }, [salesData]);
 
   const fmtCurrency = (v = 0) =>
     v.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
