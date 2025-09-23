@@ -1,5 +1,3 @@
-import mysql from "mysql2/promise";
-
 import dotenv from "dotenv";
 import mysql from "mysql2/promise";
 
@@ -14,7 +12,7 @@ const {
 } = process.env;
 
 let pool: mysql.Pool | null = null;
-let dbAvailable = true;
+let dbAvailable = false; // start false until a successful connection is established
 
 export async function getPool() {
   if (pool) return pool;
