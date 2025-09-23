@@ -7,7 +7,12 @@ import { createServer } from "./server";
 export default defineConfig(({ mode }) => ({
   server: {
     host: "127.0.0.1",
-    port: Number(process.env.PORT || process.env.DEV_SERVER_PORT || process.env.VITE_DEV_PORT || 3000),
+    port: Number(
+      process.env.PORT ||
+        process.env.DEV_SERVER_PORT ||
+        process.env.VITE_DEV_PORT ||
+        3000,
+    ),
     fs: {
       allow: ["./client", "./shared"],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
