@@ -1,4 +1,4 @@
-  import "./global.css";
+import "./global.css";
 
 import { Toaster } from "@/components/ui/toaster";
 import { createRoot } from "react-dom/client";
@@ -42,4 +42,27 @@ const App = () => (
   </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+const container = document.getElementById("root")!;
+
+// Keep a global reference to the React root so HMR or repeated module evaluations
+// don't call createRoot multiple times for the same container.
+declare global {
+  interface Window {
+    __BUILDER_REACT_ROOT__?: import("react-dom/client").Root | null;
+  }
+}
+
+if (!window.__BUILDER_REACT_ROOT__) {
+  window.__BUILDER_REACT_ROOT__ = createRoot(container);
+}
+
+window.__BUILDER_REACT_ROOT__!.render(<App />);
+
+// Support Vite HMR: unmount and clear the global root when the module is replaced.
+if (import.meta.hot) {
+  import.meta.hot.accept();
+  import.meta.hot.dispose(() => {
+    window.__BUILDER_REACT_ROOT__?.unmount();
+    window.__BUILDER_REACT_ROOT__ = null;
+  });
+}
