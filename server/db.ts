@@ -226,18 +226,25 @@ export async function addVendor(fileId: number | null, name: string) {
 }
 
 export async function getMetrics() {
+  // If DB isn't available or pool cannot be obtained, return safe defaults instead of throwing.
   if (!dbAvailable) return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
   const p = await getPool();
   if (!p) return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
-  const [salesRes] = await p.query<any[]>(`SELECT COALESCE(SUM(amount),0) as total FROM sales;`);
-  const [ordersRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM orders;`);
-  const [inventoryRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM inventory_items;`);
-  const [vendorsRes] = await p.query<any[]>(`SELECT COUNT(DISTINCT name) as c FROM vendors;`);
 
-  return {
-    totalSales: Number(salesRes[0]?.total || 0),
-    orders: Number(ordersRes[0]?.c || 0),
-    inventoryItems: Number(inventoryRes[0]?.c || 0),
-    vendors: Number(vendorsRes[0]?.c || 0),
-  };
+  try {
+    const [salesRes] = await p.query<any[]>(`SELECT COALESCE(SUM(amount),0) as total FROM sales;`);
+    const [ordersRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM orders;`);
+    const [inventoryRes] = await p.query<any[]>(`SELECT COUNT(*) as c FROM inventory_items;`);
+    const [vendorsRes] = await p.query<any[]>(`SELECT COUNT(DISTINCT name) as c FROM vendors;`);
+
+    return {
+      totalSales: Number(salesRes[0]?.total || 0),
+      orders: Number(ordersRes[0]?.c || 0),
+      inventoryItems: Number(inventoryRes[0]?.c || 0),
+      vendors: Number(vendorsRes[0]?.c || 0),
+    };
+  } catch (err) {
+    console.error('Error computing metrics, returning defaults:', err);
+    return { totalSales: 0, orders: 0, inventoryItems: 0, vendors: 0 };
+  }
 }
