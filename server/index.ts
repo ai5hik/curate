@@ -11,6 +11,11 @@ import { getPreferences, updatePreferences, getRoles, updateRoles } from "./rout
 import { getProfile, changePassword } from "./routes/profile";
 import { handleUpload, uploadMiddleware } from "./routes/upload";
 import { listUploads, getUploadContent, replaceUpload } from "./routes/uploads";
+import { getDashboardMetrics } from "./routes/dashboard";
+import { importXlsb } from "./routes/import";
+import { listSales } from "./routes/sales";
+import { previewXlsb } from "./routes/preview";
+import { top4 } from "./routes/top4";
 
 export function createServer() {
   const app = express();
@@ -59,6 +64,21 @@ export function createServer() {
   app.get('/api/uploads', listUploads);
   app.get('/api/uploads/:name/content', getUploadContent);
   app.put('/api/uploads/:name', uploadMiddleware, replaceUpload);
+
+  // Dashboard metrics (derived from last two uploads)
+  app.get('/api/dashboard-metrics', getDashboardMetrics);
+
+  // Sales list
+  app.get('/api/sales', listSales);
+
+  // Preview XLSB (parse file on the fly and return aggregated data without DB writes)
+  app.get('/api/preview-xlsb', previewXlsb);
+
+  // Top 4 numeric parameters for KPIs
+  app.get('/api/top4', top4);
+
+  // XLSB import (download XLSB, parse and upsert into DB)
+  app.post('/api/import-xlsb', express.json(), importXlsb);
 
   return app;
 }

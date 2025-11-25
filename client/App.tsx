@@ -16,34 +16,53 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import Uploads from "./pages/Uploads";
-import { ThemeProvider } from "next-themes";
-
 const queryClient = new QueryClient();
 
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route element={<AppLayout />}>
-              <Route path="/" element={<Index />} />
-              <Route path="/inventory" element={<Inventory />} />
-              <Route path="/orders" element={<Orders />} />
-              <Route path="/vendors" element={<Vendors />} />
-              <Route path="/reports" element={<Reports />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/files" element={<Uploads />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </ThemeProvider>
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Index />} />
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/vendors" element={<Vendors />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/files" element={<Uploads />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+const container = document.getElementById("root")!;
+
+// Keep a global reference to the React root so HMR or repeated module evaluations
+// don't call createRoot multiple times for the same container.
+declare global {
+  interface Window {
+    __BUILDER_REACT_ROOT__?: import("react-dom/client").Root | null;
+  }
+}
+
+if (!window.__BUILDER_REACT_ROOT__) {
+  window.__BUILDER_REACT_ROOT__ = createRoot(container);
+}
+
+window.__BUILDER_REACT_ROOT__!.render(<App />);
+
+// Support Vite HMR: unmount and clear the global root when the module is replaced.
+if (import.meta.hot) {
+  import.meta.hot.accept();
+  import.meta.hot.dispose(() => {
+    window.__BUILDER_REACT_ROOT__?.unmount();
+    window.__BUILDER_REACT_ROOT__ = null;
+  });
+}

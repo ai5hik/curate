@@ -1,10 +1,14 @@
 import { RequestHandler } from "express";
-import { readDB } from "../data/store";
+import { RequestHandler } from "express";
+import { listVendorsDB } from "../db";
 
-export const listVendors: RequestHandler = (req, res) => {
+export const listVendors: RequestHandler = async (req, res) => {
   const { search = "" } = req.query as Record<string,string>;
-  const db = readDB();
-  const q = search.toLowerCase();
-  const items = db.vendors.filter((v) => !q || v.name.toLowerCase().includes(q));
-  res.json({ items });
+  try {
+    const items = await listVendorsDB(search);
+    res.json({ items });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ items: [] });
+  }
 };

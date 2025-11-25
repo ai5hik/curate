@@ -16,7 +16,21 @@ export default function Profile() {
   const [msg, setMsg] = useState<string>("");
 
   useEffect(() => {
-    fetch('/api/profile').then(r=>r.json()).then((d)=>{ setName(d.name); setEmail(d.email); setActivities(d.activities || []); });
+    (async () => {
+      try {
+        const res = await fetch('/api/profile');
+        if (!res.ok) {
+          console.error('Profile fetch error', res.status);
+          return;
+        }
+        const d = await res.json();
+        setName(d.name);
+        setEmail(d.email);
+        setActivities(d.activities || []);
+      } catch (err) {
+        console.error('Profile fetch failed', err);
+      }
+    })();
   }, []);
 
   const change = async () => {

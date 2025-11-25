@@ -1,29 +1,36 @@
 import { RequestHandler } from "express";
-import { readDB, writeDB } from "../data/store";
+import { RequestHandler } from "express";
+import { listOrdersDB, updateOrderStatus } from "../db";
 
-export const listOrders: RequestHandler = (req, res) => {
+export const listOrders: RequestHandler = async (req, res) => {
   const { search = "", status } = req.query as Record<string,string>;
-  const db = readDB();
-  const q = search.toLowerCase();
-  const items = db.orders.filter((o) =>
-    (!status || o.status === status) &&
-    (!q || o.id.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q))
-  );
-  res.json({ items });
+  try {
+    const items = await listOrdersDB(search, status === 'all' ? undefined : status);
+    res.json({ items });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ items: [] });
+  }
 };
 
-export const fulfillOrder: RequestHandler = (req, res) => {
+export const fulfillOrder: RequestHandler = async (req, res) => {
   const { id } = req.params;
-  const db = readDB();
-  db.orders = db.orders.map((o) => (o.id === id ? { ...o, status: "fulfilled" } : o));
-  writeDB(db);
-  res.json({ success: true });
+  try {
+    const ok = await updateOrderStatus(id, 'fulfilled');
+    res.json({ success: !!ok });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false });
+  }
 };
 
-export const cancelOrder: RequestHandler = (req, res) => {
+export const cancelOrder: RequestHandler = async (req, res) => {
   const { id } = req.params;
-  const db = readDB();
-  db.orders = db.orders.map((o) => (o.id === id ? { ...o, status: "cancelled" } : o));
-  writeDB(db);
-  res.json({ success: true });
+  try {
+    const ok = await updateOrderStatus(id, 'cancelled');
+    res.json({ success: !!ok });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false });
+  }
 };

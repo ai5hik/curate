@@ -2,15 +2,12 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
-import { useTheme } from "next-themes";
 
 interface Role { name: string; permissions: string[] }
 
 export default function Settings() {
-  const { theme: currentTheme, setTheme: setAppTheme } = useTheme();
   const [theme, setTheme] = useState("light");
   const [notifications, setNotifications] = useState(true);
   const [roles, setRoles] = useState<Role[]>([]);
@@ -18,9 +15,9 @@ export default function Settings() {
   const [newPerms, setNewPerms] = useState("");
 
   useEffect(() => {
-    fetch('/api/settings/preferences').then(r=>r.json()).then(p=>{ setTheme(p.theme); setNotifications(!!p.notifications); setAppTheme(p.theme); });
+    fetch('/api/settings/preferences').then(r=>r.json()).then(p=>{ setTheme(p.theme); setNotifications(!!p.notifications); });
     fetch('/api/settings/roles').then(r=>r.json()).then(setRoles);
-  }, [setAppTheme]);
+  }, []);
 
   const savePrefs = async () => {
     await fetch('/api/settings/preferences', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme, notifications }) });
@@ -42,13 +39,7 @@ export default function Settings() {
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="grid gap-2">
             <Label>Theme</Label>
-            <Select value={theme} onValueChange={(v)=>{ setTheme(v); setAppTheme(v); }}>
-              <SelectTrigger className="w-[160px]"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="light">Light</SelectItem>
-                <SelectItem value="dark">Dark</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="h-10 flex items-center rounded-md border border-input bg-background px-3 text-sm">Light (fixed)</div>
           </div>
           <div className="grid gap-2">
             <Label>Notifications</Label>
